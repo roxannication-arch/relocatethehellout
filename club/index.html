@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* тест страниц: половине посетителей короткая /club/start, выбор запоминается */
+(function(){try{var q=location.search,k='vyezd_page',v=(q.match(/[?&]page=(long|short)/)||[])[1]||localStorage.getItem(k)||(Math.random()<.5?'short':'long');
+localStorage.setItem(k,v);if(v==='short')location.replace('/club/start'+q+location.hash);}catch(e){}})();
+</script>
 <title>ВЫЕЗД: как уехать из России, если ты не айтишник и денег пока нет</title>
 <meta name="description" content="Каждую неделю одна страна, вакансии для обычных профессий и шаги к переезду. Без айти и без миллиона на счету.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,7 +197,7 @@
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 document.addEventListener('click',function(e){
   var l=e.target.closest&&e.target.closest('a[href*="t.me/tribute"]');
-  if(l)window.va('pageview',{route:'/club/click-pay',path:'/club/click-pay'});
+  if(l)window.va('pageview',{route:'/club/click-pay-long',path:'/club/click-pay-long'});
 });
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
